@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DHANANGAY — Swap Properties, Build Wealth</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --dark: #0D0D0D;
+    --dark2: #141414;
+    --dark3: #1C1C1C;
+    --cream: #F5F0E8;
+    --text: #E8E3D8;
+    --muted: #8A8070;
+    --accent: #3D7A5F;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.3;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.6rem;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--text); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--dark) !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: 2px;
+    font-weight: 600 !important;
+    color: var(--dark);
+    transition: background 0.3s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--dark) !important; }
+
+  /* ─── HERO ─── */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 4rem 4rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 20% 80%, rgba(61,122,95,0.07) 0%, transparent 60%),
+      linear-gradient(135deg, #0D0D0D 0%, #141414 100%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 900px;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.4rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+    border-radius: 2px;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+  }
+
+  .btn-outline {
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    background: transparent;
+    padding: 1rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+    border-radius: 2px;
+  }
+
+  .btn-outline:hover {
+    background: rgba(201,168,76,0.1);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    margin-top: 5rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 0.25rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTIONS COMMON ─── */
+  section { padding: 7rem 4rem; }
+
+  .section-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.7;
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  #how-it-works {
+    background: var(--dark2);
+    border-top: 1px solid rgba(201,168,76,0.08);
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+  }
+
+  .hiw-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
+
+  .step {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.5s ease;
+  }
+
+  .step.visible { opacity: 1; transform: translateX(0); }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.2);
+    line-height: 1;
+    min-width: 50px;
+  }
+
+  .step-content h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+
+  .step-content p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+  .hiw-visual {
+    position: relative;
+  }
+
+  .swap-card {
+    background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 8px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .swap-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .prop-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .prop-mini {
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 6px;
+    padding: 1rem;
+    flex: 1;
+    text-align: center;
+  }
+
+  .prop-mini .prop-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  .prop-mini .prop-name { font-size: 0.75rem; color: var(--muted); }
+  .prop-mini .prop-val { font-size: 0.9rem; font-weight: 600; color: var(--cream); }
+
+  .swap-icon {
+    font-size: 1.5rem;
+    color: var(--gold);
+    font-weight: 900;
+  }
+
+  .match-bar {
+    background: rgba(61,122,95,0.1);
+    border: 1px solid rgba(61,122,95,0.2);
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #6DBF9A;
+  }
+
+  /* ─── FEATURES ─── */
+  #features { background: var(--dark); }
+
+  .features-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .features-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .feat-card {
+    background: var(--dark2);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .feat-card:hover { background: var(--dark3); }
+
+  .feat-icon {
+    width: 48px; height: 48px;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    background: rgba(201,168,76,0.05);
+  }
+
+  .feat-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.6rem;
+  }
+
+  .feat-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* ─── PROPERTIES SHOWCASE ─── */
+  #properties {
+    background: var(--dark2);
+    border-top: 1px solid rgba(201,168,76,0.08);
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+  }
+
+  .props-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .props-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .prop-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .prop-card {
+    background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .prop-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+
+  .prop-img {
+    height: 180px;
+    background: linear-gradient(135deg, #1C1C1C, #252525);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .prop-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(13,13,13,0.8));
+  }
+
+  .prop-type {
+    position: absolute;
+    top: 1rem; left: 1rem;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    z-index: 1;
+  }
+
+  .prop-body { padding: 1.5rem; }
+
+  .prop-title {
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+    font-size: 1rem;
+  }
+
+  .prop-loc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .prop-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+  }
+
+  .prop-value { color: var(--gold); font-weight: 700; font-size: 1rem; }
+
+  .swap-btn {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--gold);
+    padding: 0.4rem 0.9rem;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .swap-btn:hover { background: rgba(201,168,76,0.2); }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials { background: var(--dark); }
+
+  .testi-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+
+  .testi-card {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.08);
+    border-radius: 6px;
+    padding: 2rem;
+    text-align: left;
+    position: relative;
+  }
+
+  .testi-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: rgba(201,168,76,0.1);
+    position: absolute;
+    top: -0.5rem; left: 1.5rem;
+    line-height: 1;
+  }
+
+  .testi-text {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--dark);
+    font-weight: 700;
+  }
+
+  .author-name { font-weight: 600; color: var(--cream); font-size: 0.9rem; }
+  .author-loc { font-size: 0.75rem; color: var(--muted); }
+
+  /* ─── CTA ─── */
+  #cta {
+    background: var(--dark2);
+    text-align: center;
+    padding: 8rem 4rem;
+    border-top: 1px solid rgba(201,168,76,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cta::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.08), transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-inner {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .cta-inner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+
+  .cta-inner h2 em { color: var(--gold); font-style: italic; }
+
+  .cta-inner p {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  /* ─── POLICY TABS ─── */
+  #policies {
+    background: var(--dark);
+    border-top: 1px solid rgba(201,168,76,0.08);
+  }
+
+  .policy-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .policy-tabs {
+    display: flex;
+    gap: 0;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 3rem 0 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 0.9rem 1.5rem;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-right: 1px solid rgba(201,168,76,0.1);
+    min-width: 120px;
+  }
+
+  .tab-btn:last-child { border-right: none; }
+  .tab-btn:hover { color: var(--gold); background: rgba(201,168,76,0.04); }
+  .tab-btn.active { background: rgba(201,168,76,0.1); color: var(--gold); font-weight: 600; }
+
+  .policy-content { display: none; }
+  .policy-content.active { display: block; }
+
+  .policy-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .policy-date { font-size: 0.78rem; color: var(--muted); margin-bottom: 2rem; }
+
+  .policy-section {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(201,168,76,0.06);
+  }
+
+  .policy-section:last-child { border-bottom: none; }
+
+  .policy-section h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.8rem;
+  }
+
+  .policy-section p, .policy-section li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 0.5rem;
+  }
+
+  .policy-section ul { padding-left: 1.5rem; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark2);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 4rem;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .footer-brand .logo { font-size: 1.4rem; display: block; margin-bottom: 1rem; }
+
+  .footer-brand p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+  .footer-col h4 {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    font-weight: 600;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col li { margin-bottom: 0.7rem; }
+
+  .footer-col a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(201,168,76,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  /* ─── SCROLL ANIMATION ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    h1 { font-size: 3rem; }
+    .hiw-inner, .prop-cards, .testi-grid, .feat-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .hero-stats { gap: 2rem; }
+    #home { padding: 7rem 1.5rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="#home" class="logo">DHAN<span>ANGAY</span></a>
+  <ul class="nav-links">
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#properties">Properties</a></li>
+    <li><a href="#policies">Policies</a></li>
+    <li><a href="#cta" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">India's Premier Property Exchange Platform</div>
+    <h1>Swap Properties,<br><em>Build Wealth</em></h1>
+    <p class="hero-sub">DHANANGAY is the social platform where property owners list, discover, and directly exchange real estate — no agents, no commissions, pure value.</p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn-primary">List Your Property</a>
+      <a href="#how-it-works" class="btn-outline">Explore Swaps →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">12K+</div>
+        <div class="stat-label">Properties Listed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4.8K</div>
+        <div class="stat-label">Successful Swaps</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">₹960Cr</div>
+        <div class="stat-label">Value Exchanged</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS ─── -->
+<section id="how-it-works">
+  <div class="hiw-inner">
+    <div>
+      <div class="section-tag">Process</div>
+      <h2 class="section-title">Exchange property<br>the smart way</h2>
+      <p class="section-desc">DHANANGAY simplifies real estate exchange into four clear steps — so you can move faster, save more, and swap smarter.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>Create Your Profile</h3>
+            <p>Sign up, verify your identity and set up your property owner profile in minutes.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>List Your Property</h3>
+            <p>Upload photos, add details, and specify what kind of property you'd like in return.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>Discover Swap Matches</h3>
+            <p>Our smart algorithm surfaces compatible swaps based on value, location, and preferences.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>Negotiate & Close</h3>
+            <p>Chat directly with property owners, negotiate terms, and complete the deal with our legal templates.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hiw-visual reveal">
+      <div class="swap-card">
+        <p style="font-size:0.72rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1.5rem;">Live Swap Preview</p>
+        <div class="prop-row">
+          <div class="prop-mini">
+            <div class="prop-icon">🏠</div>
+            <div class="prop-name">Your Property</div>
+            <div class="prop-val">3BHK Flat, Pune</div>
+            <div class="prop-name" style="margin-top:0.3rem;">₹1.2 Cr</div>
+          </div>
+          <div class="swap-icon">⇌</div>
+          <div class="prop-mini">
+            <div class="prop-icon">🏡</div>
+            <div class="prop-name">Offered Property</div>
+            <div class="prop-val">Villa, Jaipur</div>
+            <div class="prop-name" style="margin-top:0.3rem;">₹1.18 Cr</div>
+          </div>
+        </div>
+        <div class="match-bar">
+          <span>✓ High Compatibility Match</span>
+          <span>96% value match</span>
+        </div>
+        <div style="margin-top:1rem;display:flex;gap:0.75rem;">
+          <button class="btn-primary" style="flex:1;padding:0.7rem;font-size:0.8rem;">Send Offer</button>
+          <button class="btn-outline" style="flex:1;padding:0.7rem;font-size:0.8rem;">View Details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURES ─── -->
+<section id="features">
+  <div class="features-inner">
+    <div class="features-header">
+      <div>
+        <div class="section-tag">Why DHANANGAY</div>
+        <h2 class="section-title">Everything you need<br>to swap with confidence</h2>
+      </div>
+      <p class="section-desc">Built for property owners who value transparency, speed, and fairness above all else.</p>
+    </div>
+    <div class="feat-grid reveal">
+      <div class="feat-card">
+        <div class="feat-icon">🔍</div>
+        <h3>Smart Match Engine</h3>
+        <p>AI-powered matching considers property value, location, type, and your preferences to surface the best swap opportunities.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">✅</div>
+        <h3>Verified Listings</h3>
+        <p>Every property and owner is verified through document checks to ensure trust across all transactions on the platform.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">💬</div>
+        <h3>Direct Messaging</h3>
+        <p>Communicate directly with other property owners — no middlemen, no delays, just real conversations that lead to real deals.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">⚖️</div>
+        <h3>Legal Templates</h3>
+        <p>Access attorney-drafted swap agreements and due diligence checklists — everything you need to close safely and legally.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🗺️</div>
+        <h3>Interactive Map View</h3>
+        <p>Browse properties and potential swaps visually on a full-screen map, filtered by city, value, and property type.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>Valuation Tools</h3>
+        <p>Get instant property valuations based on current market data so you always know the fair value of every swap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROPERTIES ─── -->
+<section id="properties">
+  <div class="props-inner">
+    <div class="props-header">
+      <div>
+        <div class="section-tag">Marketplace</div>
+        <h2 class="section-title">Available for Swap</h2>
+      </div>
+      <a href="#cta" class="btn-outline">View All →</a>
+    </div>
+    <div class="prop-cards">
+      <div class="prop-card reveal">
+        <div class="prop-img" style="background:linear-gradient(135deg,#1a1a2e,#16213e);">
+          🏢
+          <div class="prop-type">Apartment</div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-title">3 BHK Luxury Apartment</div>
+          <div class="prop-loc">📍 Bandra West, Mumbai</div>
+          <div class="prop-meta">
+            <div class="prop-value">₹2.4 Cr</div>
+            <button class="swap-btn">Request Swap</button>
+          </div>
+        </div>
+      </div>
+      <div class="prop-card reveal">
+        <div class="prop-img" style="background:linear-gradient(135deg,#1a2a1a,#1e3a1e);">
+          🏡
+          <div class="prop-type">Villa</div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-title">4 BHK Garden Villa</div>
+          <div class="prop-loc">📍 Whitefield, Bengaluru</div>
+          <div class="prop-meta">
+            <div class="prop-value">₹1.9 Cr</div>
+            <button class="swap-btn">Request Swap</button>
+          </div>
+        </div>
+      </div>
+      <div class="prop-card reveal">
+        <div class="prop-img" style="background:linear-gradient(135deg,#2a1a1a,#3a1e1e);">
+          🏗️
+          <div class="prop-type">Plot</div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-title">Commercial Plot 2400 sqft</div>
+          <div class="prop-loc">📍 Nahargarh Road, Jaipur</div>
+          <div class="prop-meta">
+            <div class="prop-value">₹85 Lakh</div>
+            <button class="swap-btn">Request Swap</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section id="testimonials">
+  <div class="testi-inner">
+    <div class="section-tag">Success Stories</div>
+    <h2 class="section-title">Owners who made the swap</h2>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <p class="testi-text">I swapped my Pune flat for a villa in Goa within 3 weeks. DHANANGAY made the whole process transparent and stress-free. Saved at least ₹8 lakh in brokerage!</p>
+        <div class="testi-author">
+          <div class="author-avatar">R</div>
+          <div>
+            <div class="author-name">Rohan Mehta</div>
+            <div class="author-loc">Pune → Goa</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <p class="testi-text">The verified listings gave me confidence. I exchanged my ancestral property in Jaipur for a modern apartment in Hyderabad. The legal templates were a lifesaver.</p>
+        <div class="testi-author">
+          <div class="author-avatar">P</div>
+          <div>
+            <div class="author-name">Priya Sharma</div>
+            <div class="author-loc">Jaipur → Hyderabad</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <p class="testi-text">Never thought swapping properties could be this simple. Direct chat with the owner, fair valuation tools, and done! Highly recommend DHANANGAY to every property owner.</p>
+        <div class="testi-author">
+          <div class="author-avatar">A</div>
+          <div>
+            <div class="author-name">Arjun Nair</div>
+            <div class="author-loc">Kochi → Bengaluru</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section id="cta">
+  <div class="cta-inner">
+    <div class="section-tag">Get Started Today</div>
+    <h2>Ready to find your <em>perfect swap?</em></h2>
+    <p>Join thousands of property owners already exchanging on DHANANGAY. List for free, discover matches instantly.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="#" class="btn-primary">List Your Property — Free</a>
+      <a href="#" class="btn-outline">Browse Properties</a>
+    </div>
+    <p style="margin-top:1.5rem;font-size:0.78rem;color:var(--muted);">No credit card required · Verified listings · Legal support included</p>
+  </div>
+</section>
+
+<!-- ─── POLICIES ─── -->
+<section id="policies">
+  <div class="policy-inner">
+    <div class="section-tag">Legal & Compliance</div>
+    <h2 class="section-title">Our Policies</h2>
+    <p class="section-desc">We are committed to transparency, user safety, and data protection. Please read our policies carefully.</p>
+    <div class="policy-tabs">
+      <button class="tab-btn active" onclick="showPolicy('terms')">Terms of Service</button>
+      <button class="tab-btn" onclick="showPolicy('privacy')">Privacy Policy</button>
+      <button class="tab-btn" onclick="showPolicy('swap')">Swap Guidelines</button>
+      <button class="tab-btn" onclick="showPolicy('community')">Community Standards</button>
+      <button class="tab-btn" onclick="showPolicy('cookie')">Cookie Policy</button>
+    </div>
+
+    <!-- TERMS -->
+    <div class="policy-content active" id="policy-terms">
+      <h3>Terms of Service</h3>
+      <p class="policy-date">Effective Date: January 1, 2025 | Last Updated: February 2025</p>
+      <div class="policy-section">
+        <h4>1. Acceptance of Terms</h4>
+        <p>By accessing or using DHANANGAY ("the Platform"), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the Platform. DHANANGAY reserves the right to modify these terms at any time, and continued use constitutes acceptance of any changes.</p>
+      </div>
+      <div class="policy-section">
+        <h4>2. Eligibility</h4>
+        <p>You must be at least 18 years of age and a legal resident of India to use DHANANGAY. You must have legal authority over any property you list on the Platform. Corporations and partnerships may register through authorized representatives.</p>
+      </div>
+      <div class="policy-section">
+        <h4>3. Account Responsibilities</h4>
+        <ul>
+          <li>You are responsible for maintaining the confidentiality of your login credentials.</li>
+          <li>You agree to provide accurate, current, and complete information during registration.</li>
+          <li>You must notify us immediately of any unauthorized account access.</li>
+          <li>One person may not create multiple accounts for the same purpose.</li>
+        </ul>
+      </div>
+      <div class="policy-section">
+        <h4>4. Property Listings</h4>
+        <p>All listings must be for properties you legally own or have authorized rights to list. DHANANGAY is a platform for direct owner-to-owner exchanges only. Agents and brokers must disclose their professional capacity. False or misleading listings will result in immediate account suspension and may result in legal action.</p>
+      </div>
+      <div class="policy-section">
+        <h4>5. Limitation of Liability</h4>
+        <p>DHANANGAY is a marketplace platform and does not participate in, facilitate, or guarantee any property transactions. We are not liable for the accuracy of listings, the conduct of users, or the outcome of any property exchange. All legal and financial due diligence remains the responsibility of the parties involved.</p>
+      </div>
+      <div class="policy-section">
+        <h4>6. Termination</h4>
+        <p>We reserve the right to suspend or terminate accounts that violate these terms, engage in fraudulent activity, or harm other users. You may delete your account at any time by contacting support@dhanangay.in.</p>
+      </div>
+    </div>
+
+    <!-- PRIVACY -->
+    <div class="policy-content" id="policy-privacy">
+      <h3>Privacy Policy</h3>
+      <p class="policy-date">Effective Date: January 1, 2025 | Last Updated: February 2025</p>
+      <div class="policy-section">
+        <h4>1. Data We Collect</h4>
+        <ul>
+          <li><strong>Account Data:</strong> Name, email, phone number, government ID (for verification).</li>
+          <li><strong>Property Data:</strong> Property details, documents, photographs, and valuation information you upload.</li>
+          <li><strong>Usage Data:</strong> Pages visited, searches conducted, messages sent, and features used.</li>
+          <li><strong>Device Data:</strong> IP address, browser type, device identifier, and location data (with your consent).</li>
+        </ul>
+      </div>
+      <div class="policy-section">
+        <h4>2. How We Use Your Data</h4>
+        <p>We use collected data to provide and improve the Platform, match you with relevant swap opportunities, verify your identity and property ownership, send service notifications and updates, comply with legal obligations, and prevent fraud and abuse on the Platform.</p>
+      </div>
+      <div class="policy-section">
+        <h4>3. Data Sharing</h4>
+        <p>We do not sell your personal data to third parties. We may share data with verification partners, legal authorities upon valid request, and service providers who assist in platform operations — all under strict confidentiality agreements. Other users will only see information you choose to make public in your listing.</p>
+      </div>
+      <div class="policy-section">
+        <h4>4. Data Retention & Your Rights</h4>
+        <p>We retain your data for the duration of your account and up to 5 years post-closure for compliance purposes. You have the right to access, correct, or delete your personal data. To exercise these rights, contact privacy@dhanangay.in.</p>
+      </div>
+      <div class="policy-section">
+        <h4>5. Security</h4>
+        <p>We use industry-standard encryption (TLS/SSL), secure data centers, and regular security audits to protect your information. However, no online platform can guarantee absolute security. Please use strong, unique passwords for your account.</p>
+      </div>
+    </div>
+
+    <!-- SWAP GUIDELINES -->
+    <div class="policy-content" id="policy-swap">
+      <h3>Swap Guidelines</h3>
+      <p class="policy-date">Effective Date: January 1, 2025 | Last Updated: February 2025</p>
+      <div class="policy-section">
+        <h4>1. Eligible Properties</h4>
+        <p>The following property types are eligible for listing on DHANANGAY: Residential apartments, independent houses, villas, and bungalows; Commercial plots, shops, and office spaces; Agricultural land (subject to state-specific regulations); Industrial properties with valid approvals.</p>
+      </div>
+      <div class="policy-section">
+        <h4>2. Listing Requirements</h4>
+        <ul>
+          <li>Minimum 4 clear photographs of the property.</li>
+          <li>Accurate carpet area / plot area in sq. ft.</li>
+          <li>Current market valuation (self-declared or certified).</li>
+          <li>Clear title disclosure and encumbrance status.</li>
+          <li>Preferred swap type and location preferences.</li>
+        </ul>
+      </div>
+      <div class="policy-section">
+        <h4>3. Prohibited Listings</h4>
+        <ul>
+          <li>Properties under active legal dispute or court attachment.</li>
+          <li>Properties with undisclosed mortgages or loans.</li>
+          <li>Properties in flood zones or without valid occupation certificates.</li>
+          <li>Inherited properties without clear succession rights.</li>
+          <li>Properties in notified slum areas or unauthorized constructions.</li>
+        </ul>
+      </div>
+      <div class="policy-section">
+        <h4>4. Swap Process</h4>
+        <p>All swaps facilitated on DHANANGAY are direct, peer-to-peer arrangements. DHANANGAY provides the platform, matching tools, and legal templates, but is not a party to any transaction. Both parties must conduct independent due diligence and engage legal counsel before completing any exchange. We recommend engaging a registered property lawyer for document verification.</p>
+      </div>
+      <div class="policy-section">
+        <h4>5. Value Differences</h4>
+        <p>Where property values differ, parties may agree to cash consideration to bridge the gap (called "boot" in property exchange parlance). Any such cash arrangement is purely between the parties and outside the Platform's scope. DHANANGAY is not liable for any financial arrangements made between users.</p>
+      </div>
+    </div>
+
+    <!-- COMMUNITY -->
+    <div class="policy-content" id="policy-community">
+      <h3>Community Standards</h3>
+      <p class="policy-date">Effective Date: January 1, 2025 | Last Updated: February 2025</p>
+      <div class="policy-section">
+        <h4>1. Respect & Integrity</h4>
+        <p>DHANANGAY is built on trust. All members are expected to interact respectfully, honestly, and transparently. We have zero tolerance for harassment, discrimination, or abusive communication between users.</p>
+      </div>
+      <div class="policy-section">
+        <h4>2. Prohibited Conduct</h4>
+        <ul>
+          <li>Posting false or misleading property information.</li>
+          <li>Contacting other users for purposes unrelated to property exchange.</li>
+          <li>Soliciting users for unrelated real estate services without disclosure.</li>
+          <li>Creating fake reviews, endorsements, or engagement.</li>
+          <li>Using automated tools or bots to interact with the platform.</li>
+          <li>Discriminating against users based on religion, caste, gender, or ethnicity.</li>
+        </ul>
+      </div>
+      <div class="policy-section">
+        <h4>3. Reporting</h4>
+        <p>If you encounter a suspicious listing or inappropriate behavior, please use the in-platform "Report" feature or contact trust@dhanangay.in. All reports are investigated confidentially within 48 hours.</p>
+      </div>
+      <div class="policy-section">
+        <h4>4. Consequences of Violations</h4>
+        <p>Violations may result in listing removal, temporary account suspension, permanent account ban, or reporting to relevant law enforcement authorities depending on the severity of the violation. DHANANGAY's decisions on community violations are final.</p>
+      </div>
+    </div>
+
+    <!-- COOKIE -->
+    <div class="policy-content" id="policy-cookie">
+      <h3>Cookie Policy</h3>
+      <p class="policy-date">Effective Date: January 1, 2025 | Last Updated: February 2025</p>
+      <div class="policy-section">
+        <h4>1. What Are Cookies</h4>
+        <p>Cookies are small text files stored on your device when you visit DHANANGAY. They help us recognize you, remember your preferences, and improve your experience on the platform.</p>
+      </div>
+      <div class="policy-section">
+        <h4>2. Types of Cookies We Use</h4>
+        <ul>
+          <li><strong>Essential Cookies:</strong> Required for the platform to function — login sessions, security tokens.</li>
+          <li><strong>Preference Cookies:</strong> Remember your language, location filters, and display settings.</li>
+          <li><strong>Analytics Cookies:</strong> Help us understand how users navigate the platform (anonymized data).</li>
+          <li><strong>Marketing Cookies:</strong> Used to show you relevant property opportunities (opt-in only).</li>
+        </ul>
+      </div>
+      <div class="policy-section">
+        <h4>3. Managing Cookies</h4>
+        <p>You can manage cookie preferences through your browser settings or the cookie preference panel available in your DHANANGAY account settings. Disabling essential cookies may impact platform functionality. Analytics and marketing cookies can be disabled without affecting core features.</p>
+      </div>
+      <div class="policy-section">
+        <h4>4. Third-Party Cookies</h4>
+        <p>We may use third-party analytics services (such as Google Analytics) that set their own cookies. These are governed by their respective privacy policies. DHANANGAY does not share personally identifiable information with these third parties through cookie data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#home" class="logo">DHAN<span style="color:var(--text)">ANGAY</span></a>
+      <p>India's first dedicated property exchange social platform. List, discover, and swap real estate directly with other owners — no agents, no hidden fees.</p>
+      <div style="margin-top:1.5rem;display:flex;gap:1rem;">
+        <a href="mailto:hello@dhanangay.in" style="color:var(--muted);font-size:0.8rem;text-decoration:none;">hello@dhanangay.in</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#properties">Browse Properties</a></li>
+        <li><a href="#cta">List Property</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Property Valuation</a></li>
+        <li><a href="#">Legal Templates</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#policies" onclick="showPolicy('terms')">Terms of Service</a></li>
+        <li><a href="#policies" onclick="showPolicy('privacy')">Privacy Policy</a></li>
+        <li><a href="#policies" onclick="showPolicy('swap')">Swap Guidelines</a></li>
+        <li><a href="#policies" onclick="showPolicy('community')">Community Standards</a></li>
+        <li><a href="#policies" onclick="showPolicy('cookie')">Cookie Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 DHANANGAY. All rights reserved.</span>
+    <span>Built in India 🇮🇳 · Secure · Trusted · Transparent</span>
+  </div>
+</footer>
+
+<script>
+  // Tabs
+  function showPolicy(name) {
+    document.querySelectorAll('.policy-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('policy-' + name).classList.add('active');
+    const tabs = ['terms','privacy','swap','community','cookie'];
+    const idx = tabs.indexOf(name);
+    document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+    if (document.getElementById('policies')) {
+      document.getElementById('policies').scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  // Scroll reveals
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal, .step').forEach(el => observer.observe(el));
+
+  // Stagger steps
+  document.querySelectorAll('.step').forEach((step, i) => {
+    step.style.transitionDelay = `${i * 0.1}s`;
+  });
+
+  // Number counter animation
+  function animateCount(el, target, suffix) {
+    let current = 0;
+    const duration = 2000;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = (current >= 1000 ? (current/1000).toFixed(1) + 'K' : Math.floor(current)) + (suffix || '');
+      if (current >= target) clearInterval(timer);
+    }, 16);
+  }
+</script>
+</body>
+</html>
